@@ -159,5 +159,5 @@ attach the command and its real output before quoting a number.
 ## Scope boundary
 
 Implemented features and roadmap features are tracked separately in
-`CLAUDE.md` (current state table) and `docs/ROADMAP.md`. A feature is
+`CLAUDE.md` (current state table) and `docs/guides/ROADMAP.md`. A feature is
 "real" only when it's both implemented and verified.

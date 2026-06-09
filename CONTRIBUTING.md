@@ -12,7 +12,8 @@ Agents and humans both contribute to this codebase. The same rules apply.
 1. The change does what its title says — nothing extra, nothing missing.
 2. Tests pass locally. Paste the real output if claiming green.
 3. Docs that mention the changed code still match it (CLAUDE.md phase
-   table, `docs/ARCHITECTURE.md`, `docs/CAPABILITIES.md` — whichever apply).
+   table, `docs/guides/ARCHITECTURE.md`, `docs/guides/CAPABILITIES.md` —
+   whichever apply).
 4. Commit messages explain the *why*. Reference any spec or plan filename
    the change executes.
 

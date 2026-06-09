@@ -107,3 +107,20 @@ file with project-specific conventions: tech stack, build commands, style
 choices, phase status. Where `CLAUDE.md` and `AGENTS.md` overlap on honesty,
 `AGENTS.md` is canonical. Where they overlap on project specifics, `CLAUDE.md`
 is canonical. The operator's latest instruction outranks both.
+
+## 8. How agents work here
+
+The detailed operating workflow lives in `docs/agent/`:
+
+- `WORKFLOW.md` — roles (operator / implementer / cold reviewer) and the
+  brainstorm → spec → plan → implement → verify → hand-off loop.
+- `VERIFICATION_CHECKLIST.md` — the gate to clear before any "done" claim
+  (compile, churn-free notebook build, local proof against fakes, honesty).
+- `REVIEWER.md` / `SUBAGENT.md` — prompt templates for fresh-context review and
+  scoped subagent dispatch.
+- `LEARNINGS.md` / `PERFORMANCE_LOG.md` — append-only logs of non-obvious
+  gotchas and perf-relevant decisions.
+- `COMMIT_CONVENTIONS.md` — message shape and the `T#/F#/Q#/L#` cross-refs.
+
+The phase-status ledger is `CLAUDE.md` → "Current state". Session-to-session
+notes live in `handoffs/`.

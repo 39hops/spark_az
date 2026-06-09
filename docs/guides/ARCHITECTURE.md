@@ -136,7 +136,7 @@ scripts/
 ## What this document is NOT
 
 - Not a tutorial. See `README.md` for usage examples.
-- Not a roadmap. See `docs/ROADMAP.md`.
+- Not a roadmap. See `docs/guides/ROADMAP.md`.
 - Not a design doc. See
   `docs/superpowers/specs/2026-05-21-pipeline-logger-design.md` for the
   locked design decisions that produced this architecture.
