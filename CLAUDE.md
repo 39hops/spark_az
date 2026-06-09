@@ -7,14 +7,18 @@
 
 ## What this project is
 
-`spark_az` is a Python library + Synapse notebook for orchestrating child
-notebooks with structured Delta-table logging. One orchestrator notebook
-calls many children via `mssparkutils.notebook.run`, captures exit values
-and exceptions, and writes one queryable row per child to a managed Delta
-table. Two delivery formats live side-by-side: an installable wheel
-(`src/spark_az/`) and a single self-contained Synapse notebook
-(`notebooks/lgr.ipynb`) that `%run` can pull into any
-other notebook with zero install.
+`spark_az` is a toolbox of **Azure Synapse notebooks and paste-in tools**, plus
+the coding conventions and a reference cheat sheet to build more of them. The
+flagship is `lgr` — a Synapse notebook (with a Python library behind it under
+`src/spark_az/`) that orchestrates child notebooks via
+`mssparkutils.notebook.run`, captures exit values and exceptions, and writes one
+queryable Delta row per child to a managed log table. Alongside it live
+standalone `tools/` (lake-database audit and search, Excel repair, `_SUCCESS`
+cleanup) and a comprehensive Synapse + PySpark cheat sheet under `docs/guides/`.
+
+`src/spark_az/` is both the source-of-truth for the `lgr` notebook (inlined by
+`scripts/inline_lgr_notebook.py`) and the canonical code-style reference the
+tools follow — typed, Google-docstringed, no inline comments.
 
 The style and conventions mirror the author's companion library
 [`github.com/39hops/spark_lib`](https://github.com/39hops/spark_lib).
@@ -130,10 +134,13 @@ orchestrator and of any install:
 ## Docs
 
 - `AGENTS.md` — honesty contract (read first).
-- `README.md` — user-facing intro, two deployment paths, log-table SQL.
-- `docs/CAPABILITIES.md` — honest can/cannot.
-- `docs/ARCHITECTURE.md` — design and interfaces.
-- `docs/ROADMAP.md` — future, separated from implemented.
+- `README.md` — toolbox catalog, quickstart, and the `lgr` orchestration story.
+- `docs/guides/SYNAPSE_SPARK_CHEATSHEET.md` — comprehensive Synapse + PySpark reference.
+- `docs/guides/CAPABILITIES.md` — honest can/cannot.
+- `docs/guides/ARCHITECTURE.md` — design and interfaces.
+- `docs/guides/ROADMAP.md` — future, separated from implemented.
+- `docs/agent/` — how agents work here: WORKFLOW, VERIFICATION_CHECKLIST,
+  REVIEWER, SUBAGENT, LEARNINGS, PERFORMANCE_LOG, COMMIT_CONVENTIONS.
 - `docs/superpowers/specs/2026-05-21-pipeline-logger-design.md` — locked
   design decisions for the v1 surface.
 - `docs/superpowers/plans/2026-05-21-pipeline-logger.md` — task-by-task

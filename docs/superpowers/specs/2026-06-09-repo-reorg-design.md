@@ -1,7 +1,8 @@
 # Repo reorg — notebooks+tools-first + agent-workflow backport — Design Spec
 
 **Date:** 2026-06-09
-**Status:** PROPOSED — awaiting approval
+**Status:** APPROVED-DESIGN — implemented 2026-06-09 (Q1 merge-now, Q2 cheat
+sheet → docs/guides/, Q3 fuller workflow; all approved by operator)
 **Author:** Artin (with Claude)
 **Builds on:** the merged tool/notebook work (#8 child-logger, #9 xlsx_repair,
 #10 cheat sheet, #11 clean_success) now unified on `main`.

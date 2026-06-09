@@ -1,18 +1,38 @@
 # spark_az
 
-Azure Synapse Spark notebook orchestration with structured Delta logging.
-
-One orchestrator notebook runs a sequence of child notebooks via
-`mssparkutils.notebook.run`, captures exit values and exceptions, and
-writes one structured Delta row per child to a managed log table. The
-entire library lives inline in a single notebook so there's no wheel
-to build, no Spark-pool packages to register — drop the notebook in,
-set parameters, run.
+A toolbox of **Azure Synapse notebooks and paste-in tools** for Spark data work
+— plus a reference cheat sheet and the coding conventions to build more.
+Everything here is meant to be imported or pasted straight into a Synapse
+workspace; nothing needs installing.
 
 Style and conventions mirror the companion library
 [`github.com/39hops/spark_lib`](https://github.com/39hops/spark_lib).
 
-## Setup
+## Catalog
+
+| What | Where | Use it for |
+| --- | --- | --- |
+| **lgr** _(flagship)_ | `notebooks/lgr.{py,ipynb}` | Orchestrate child notebooks from one Synapse activity; one structured Delta row per child. |
+| **lgr_child** | `notebooks/lgr_child.{py,ipynb}` | `%run` at the top of a child notebook for two-line logging + a structured pipeline exit value. |
+| **db** | `tools/db.py` | Audit every database for column names that block Lake Database publish. |
+| **db_search** | `tools/db_search.{py,ipynb}` | Search every table in a lake database for values (type-aware); write matches to Excel. |
+| **xlsx_repair** | `tools/xlsx_repair.{py,ipynb}` | Read an `.xlsx` openpyxl rejects (bad `docProps` date) by stripping the bad metadata. |
+| **clean_success** | `tools/clean_success.{py,ipynb}` | Recursively delete Spark `_SUCCESS` markers from parquet output dirs. |
+| **Cheat sheet** | `docs/guides/SYNAPSE_SPARK_CHEATSHEET.md` | Dense, type-hinted Synapse + PySpark reference. |
+
+## Quickstart
+
+1. **Import** the `.ipynb` you want (Develop hub → `+` → Import), or paste the
+   `.py` into a cell.
+2. **Attach** to a Spark pool, set the parameters at the top, and **Run all**.
+3. Tools that delete default to a **dry run** — flip the flag once the preview
+   looks right.
+
+Each tool documents itself in its header cell; `docs/guides/` holds the
+references; `docs/agent/` is how agents work in this repo. The rest of this
+README documents the **lgr** flagship.
+
+## lgr — orchestration setup
 
 1. **Upload** `notebooks/lgr.ipynb` into your Synapse workspace
    (Develop hub → `+` → Import).
@@ -147,7 +167,7 @@ library by `scripts/inline_lgr_notebook.py`. Workflow:
 
 ```sh
 scripts/setup.sh                # pip install -e .[test,dev] in your venv
-scripts/test.sh                 # pytest — 48 tests, ~15 s
+scripts/test.sh                 # pytest suite (local Delta + fake mssparkutils)
 scripts/build_notebooks.sh      # rebuilds notebooks/lgr.{py,ipynb} from src/
 ```
 
@@ -166,7 +186,7 @@ Tests use:
 
 ## Project layout
 
-```
+```text
 src/spark_az/
 ├── __init__.py             # public surface re-exports
 ├── session.py              # get_spark / set_spark — never calls getOrCreate
@@ -190,14 +210,16 @@ tools/
 ├── xlsx_repair.{py,ipynb}  # repair .xlsx files openpyxl can't read (bad dates)
 └── clean_success.{py,ipynb} # delete _SUCCESS markers from parquet output dirs
 
-docs/superpowers/
-├── specs/                  # locked-decision design docs (v1, v2)
-└── plans/                  # task-by-task implementation plans
+docs/
+├── guides/                 # cheat sheet + CAPABILITIES / ARCHITECTURE / ROADMAP
+├── agent/                  # how agents work here (workflow, checklist, templates, logs)
+└── superpowers/            # locked-decision specs + task-by-task plans
 ```
 
-See `AGENTS.md` for the honesty contract every contributor (human or
-agent) follows, `CLAUDE.md` for the project operating doc, and
-`docs/ARCHITECTURE.md` for the interface and data-flow detail.
+See `AGENTS.md` for the honesty contract every contributor (human or agent)
+follows, `CLAUDE.md` for the project operating doc, `docs/agent/` for how agents
+work here, and `docs/guides/ARCHITECTURE.md` for the interface and data-flow
+detail.
 
 ## License
 
