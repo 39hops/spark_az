@@ -126,6 +126,13 @@ install — paste the file into a Synapse notebook cell (or import the paired
   Excel workbook — a summary sheet plus one sheet per table. `db` and
   `db_search` enumerate tables from the catalog and fan out with a thread
   pool. Requires `pandas` + `openpyxl` on the Spark pool.
+- **`tools/xlsx_repair.{py,ipynb}`** — reads an `.xlsx` that openpyxl rejects
+  with `TypeError: expected <class 'datetime.datetime'>`. The cause is a
+  malformed date in the workbook's document properties, which openpyxl
+  validates before any sheet is read; the tool pulls the file from abfss,
+  strips the date-typed `docProps/*` properties (sheet data copied
+  byte-for-byte), and reads it back — optionally writing the repaired copy
+  back to abfss. Requires `pandas` + `openpyxl` on the Spark pool.
 - **`tools/clean_success.{py,ipynb}`** — recursively walks a `List[str]` of
   abfss container paths and deletes Spark `_SUCCESS` marker files from parquet
   output dirs. It is subtree-aware, so a partitioned write (marker at the root,
@@ -180,6 +187,7 @@ scripts/
 tools/
 ├── db.py                   # audit workspace column names for bad characters
 ├── db_search.{py,ipynb}    # search every lake-database table for values
+├── xlsx_repair.{py,ipynb}  # repair .xlsx files openpyxl can't read (bad dates)
 └── clean_success.{py,ipynb} # delete _SUCCESS markers from parquet output dirs
 
 docs/superpowers/

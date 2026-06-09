@@ -46,7 +46,7 @@ scripts/test.sh
 # Build — produces dist/spark_az-0.1.0-py3-none-any.whl
 scripts/build.sh
 
-# Notebook build — sync notebooks/lgr + tools/db_search .ipynb from .py sources
+# Notebook build — sync notebooks/ + tools/ .ipynb from their .py sources
 scripts/build_notebooks.sh
 ```
 
@@ -63,6 +63,12 @@ orchestrator and of any install:
   Excel sheet per table. Needs `pandas` + `openpyxl` on the pool.
   `db_search.py` is jupytext-paired and built by `scripts/build_notebooks.sh`;
   `db.py` is a plain script.
+- `tools/xlsx_repair.{py,ipynb}` — repairs an `.xlsx` that openpyxl/pandas
+  reject with `expected datetime.datetime`: pulls it from abfss, strips the
+  malformed date-typed `docProps/*` document properties (sheet data untouched),
+  and reads it back, optionally writing the repaired copy to abfss. Jupytext-
+  paired and built by `scripts/build_notebooks.sh`; pure-stdlib repair, with
+  `pandas` + `openpyxl` for the read-back.
 - `tools/clean_success.{py,ipynb}` — recursively walks a `List[str]` of abfss
   container paths and deletes Spark `_SUCCESS` markers from parquet output dirs
   (subtree-aware, so partitioned outputs match). Dry-run by default; concurrent
