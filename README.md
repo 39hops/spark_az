@@ -133,6 +133,11 @@ install — paste the file into a Synapse notebook cell (or import the paired
   strips the date-typed `docProps/*` properties (sheet data copied
   byte-for-byte), and reads it back — optionally writing the repaired copy
   back to abfss. Requires `pandas` + `openpyxl` on the Spark pool.
+- **`tools/clean_success.{py,ipynb}`** — recursively walks a `List[str]` of
+  abfss container paths and deletes Spark `_SUCCESS` marker files from parquet
+  output dirs. It is subtree-aware, so a partitioned write (marker at the root,
+  `part-*.parquet` under `dt=…/` children) is matched. Dry-run by default;
+  concurrent walk and delete via `mssparkutils.fs.rm`.
 
 ## Local development
 
@@ -182,7 +187,8 @@ scripts/
 tools/
 ├── db.py                   # audit workspace column names for bad characters
 ├── db_search.{py,ipynb}    # search every lake-database table for values
-└── xlsx_repair.{py,ipynb}  # repair .xlsx files openpyxl can't read (bad dates)
+├── xlsx_repair.{py,ipynb}  # repair .xlsx files openpyxl can't read (bad dates)
+└── clean_success.{py,ipynb} # delete _SUCCESS markers from parquet output dirs
 
 docs/superpowers/
 ├── specs/                  # locked-decision design docs (v1, v2)

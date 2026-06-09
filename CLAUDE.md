@@ -69,6 +69,11 @@ orchestrator and of any install:
   and reads it back, optionally writing the repaired copy to abfss. Jupytext-
   paired and built by `scripts/build_notebooks.sh`; pure-stdlib repair, with
   `pandas` + `openpyxl` for the read-back.
+- `tools/clean_success.{py,ipynb}` — recursively walks a `List[str]` of abfss
+  container paths and deletes Spark `_SUCCESS` markers from parquet output dirs
+  (subtree-aware, so partitioned outputs match). Dry-run by default; concurrent
+  walk + delete via `mssparkutils.fs.rm`. Jupytext-paired and built by
+  `scripts/build_notebooks.sh`.
 
 ## Tech stack
 
