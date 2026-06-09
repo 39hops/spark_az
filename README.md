@@ -111,11 +111,9 @@ own Delta table.
 
 ## Workspace utilities
 
-Two standalone tools under `tools/` for inspecting a whole Lake Database,
-independent of the orchestrator and of any install — paste the file into a
-Synapse notebook cell (or import `tools/db_search.ipynb`), set the parameters
-at the top, and run. Both enumerate tables from the catalog and fan out across
-them with a thread pool.
+Standalone tools under `tools/`, independent of the orchestrator and of any
+install — paste the file into a Synapse notebook cell (or import the paired
+`.ipynb`), set the parameters at the top, and run.
 
 - **`tools/db.py`** — scans every database for column names containing
   characters outside `[a-zA-Z0-9_-]`, the ones that block Lake Database
@@ -125,8 +123,16 @@ them with a thread pool.
   (string substring, numeric exact, ISO-date match). Optionally scope by
   database (`SEARCH_DBS`) and by ingestion window (`DATE_RANGE` on
   `INGESTED_COL`). Matched rows are written to the abfss container as one
-  Excel workbook — a summary sheet plus one sheet per table. Requires
-  `pandas` + `openpyxl` on the Spark pool.
+  Excel workbook — a summary sheet plus one sheet per table. `db` and
+  `db_search` enumerate tables from the catalog and fan out with a thread
+  pool. Requires `pandas` + `openpyxl` on the Spark pool.
+- **`tools/xlsx_repair.{py,ipynb}`** — reads an `.xlsx` that openpyxl rejects
+  with `TypeError: expected <class 'datetime.datetime'>`. The cause is a
+  malformed date in the workbook's document properties, which openpyxl
+  validates before any sheet is read; the tool pulls the file from abfss,
+  strips the date-typed `docProps/*` properties (sheet data copied
+  byte-for-byte), and reads it back — optionally writing the repaired copy
+  back to abfss. Requires `pandas` + `openpyxl` on the Spark pool.
 
 ## Local development
 
@@ -175,7 +181,8 @@ scripts/
 
 tools/
 ├── db.py                   # audit workspace column names for bad characters
-└── db_search.{py,ipynb}    # search every lake-database table for values
+├── db_search.{py,ipynb}    # search every lake-database table for values
+└── xlsx_repair.{py,ipynb}  # repair .xlsx files openpyxl can't read (bad dates)
 
 docs/superpowers/
 ├── specs/                  # locked-decision design docs (v1, v2)
