@@ -111,11 +111,9 @@ own Delta table.
 
 ## Workspace utilities
 
-Two standalone tools under `tools/` for inspecting a whole Lake Database,
-independent of the orchestrator and of any install — paste the file into a
-Synapse notebook cell (or import `tools/db_search.ipynb`), set the parameters
-at the top, and run. Both enumerate tables from the catalog and fan out across
-them with a thread pool.
+Standalone tools under `tools/`, independent of the orchestrator and of any
+install — paste the file into a Synapse notebook cell (or import the paired
+`.ipynb`), set the parameters at the top, and run.
 
 - **`tools/db.py`** — scans every database for column names containing
   characters outside `[a-zA-Z0-9_-]`, the ones that block Lake Database
@@ -125,8 +123,14 @@ them with a thread pool.
   (string substring, numeric exact, ISO-date match). Optionally scope by
   database (`SEARCH_DBS`) and by ingestion window (`DATE_RANGE` on
   `INGESTED_COL`). Matched rows are written to the abfss container as one
-  Excel workbook — a summary sheet plus one sheet per table. Requires
-  `pandas` + `openpyxl` on the Spark pool.
+  Excel workbook — a summary sheet plus one sheet per table. `db` and
+  `db_search` enumerate tables from the catalog and fan out with a thread
+  pool. Requires `pandas` + `openpyxl` on the Spark pool.
+- **`tools/clean_success.{py,ipynb}`** — recursively walks a `List[str]` of
+  abfss container paths and deletes Spark `_SUCCESS` marker files from parquet
+  output dirs. It is subtree-aware, so a partitioned write (marker at the root,
+  `part-*.parquet` under `dt=…/` children) is matched. Dry-run by default;
+  concurrent walk and delete via `mssparkutils.fs.rm`.
 
 ## Local development
 
@@ -175,7 +179,8 @@ scripts/
 
 tools/
 ├── db.py                   # audit workspace column names for bad characters
-└── db_search.{py,ipynb}    # search every lake-database table for values
+├── db_search.{py,ipynb}    # search every lake-database table for values
+└── clean_success.{py,ipynb} # delete _SUCCESS markers from parquet output dirs
 
 docs/superpowers/
 ├── specs/                  # locked-decision design docs (v1, v2)

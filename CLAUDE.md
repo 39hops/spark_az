@@ -63,6 +63,11 @@ orchestrator and of any install:
   Excel sheet per table. Needs `pandas` + `openpyxl` on the pool.
   `db_search.py` is jupytext-paired and built by `scripts/build_notebooks.sh`;
   `db.py` is a plain script.
+- `tools/clean_success.{py,ipynb}` — recursively walks a `List[str]` of abfss
+  container paths and deletes Spark `_SUCCESS` markers from parquet output dirs
+  (subtree-aware, so partitioned outputs match). Dry-run by default; concurrent
+  walk + delete via `mssparkutils.fs.rm`. Jupytext-paired and built by
+  `scripts/build_notebooks.sh`.
 
 ## Tech stack
 
